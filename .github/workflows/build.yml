@@ -23,6 +23,7 @@ jobs:
         with:
           path: toolchain
           key: mipsel-rockbox-linux-gnu-v1
+          save-always: true
 
       - name: Get Rockbox source
         run: git clone --depth 1 https://github.com/rockbox/rockbox.git rockbox
@@ -39,9 +40,17 @@ jobs:
           ./rockboxdev.sh --target=x --prefix="$GITHUB_WORKSPACE/toolchain" \
             --dlwhere="$GITHUB_WORKSPACE/dl" --builddir="$GITHUB_WORKSPACE/tc-build"
 
+      - name: Check toolchain
+        run: |
+          echo "WS=$GITHUB_WORKSPACE"
+          ls -la toolchain 2>/dev/null | head
+          ls toolchain/bin 2>/dev/null | head -20
+          find "$GITHUB_WORKSPACE" -maxdepth 3 -name 'mipsel-rockbox-linux-gnu-gcc*' | head
+
       - name: Configure
         run: |
           export PATH="$GITHUB_WORKSPACE/toolchain/bin:$PATH"
+          command -v mipsel-rockbox-linux-gnu-gcc || true
           mkdir -p build && cd build
           ../rockbox/tools/configure --target=hibyv1 --ram=16 --type=a
 
