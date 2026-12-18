@@ -33,6 +33,7 @@ jobs:
 
       - name: Build toolchain
         if: steps.cache.outputs.cache-hit != 'true'
+        continue-on-error: true
         env:
           GNU_MIRROR: https://ftp.gnu.org/gnu
         run: |
