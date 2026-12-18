@@ -49,3 +49,14 @@ GPL-2.0-or-later（与 Rockbox 一致）。Rockbox 及其代码归 Rockbox 项�
 - [Rockbox](https://www.rockbox.org/)
 - HiBy R1 / R3 Pro II hosted 端口的作者们
 - [HibyPort wiki](https://www.rockbox.org/wiki/HibyPort)
+
+## 构建
+
+仓库里是 V1 的移植补丁（`port/`）和 GitHub Actions 工作流。工作流会：
+
+1. 拉取 Rockbox 源码
+2. 打上 V1 补丁
+3. 构建 `mipsel-rockbox-linux-gnu` 工具链（首次约 20-40 分钟，之后走缓存）
+4. 编译 `hibyv1` 目标并上传产物
+
+在 Actions 里手动触发 `Build hibyv1` 即可。
