@@ -37,7 +37,7 @@ jobs:
           GNU_MIRROR: https://ftp.gnu.org/gnu
         run: |
           cd rockbox/tools
-          ./rockboxdev.sh --target=x --prefix="$GITHUB_WORKSPACE/toolchain" \
+          ./rockboxdev.sh --target=y --prefix="$GITHUB_WORKSPACE/toolchain" \
             --dlwhere="$GITHUB_WORKSPACE/dl" --builddir="$GITHUB_WORKSPACE/tc-build"
 
       - name: Check toolchain
